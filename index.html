@@ -21,203 +21,112 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Comic Sans MS", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background: var(--bg);
     color: var(--ink);
-    overflow-x: hidden;
     height: 100%;
     user-select: none;
     -webkit-user-select: none;
   }
   header {
-    padding: 14px 18px;
+    padding: 12px 16px;
     background: linear-gradient(135deg, #fff, #fde6c2);
     border-bottom: 3px solid #f0d9a8;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    align-items: center; justify-content: space-between;
   }
-  h1 {
-    margin: 0;
-    font-size: 22px;
-    letter-spacing: 0.3px;
-  }
-  .controls {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
+  h1 { margin: 0; font-size: 20px; }
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   select, button {
-    font-size: 16px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    border: 2px solid #d8c29b;
-    background: white;
-    color: var(--ink);
-    font-weight: 600;
+    font-size: 15px; padding: 9px 12px;
+    border-radius: 10px; border: 2px solid #d8c29b;
+    background: white; color: var(--ink); font-weight: 700;
   }
-  button.primary {
-    background: #43a047;
-    color: white;
-    border-color: #2e7d32;
-  }
+  button.primary { background: #43a047; color: white; border-color: #2e7d32; }
   button.primary.listening {
-    background: #e53935;
-    border-color: #b71c1c;
+    background: #e53935; border-color: #b71c1c;
     animation: pulse 1.2s infinite;
   }
-  button:disabled { opacity: 0.5; }
   @keyframes pulse {
     0%,100% { box-shadow: 0 0 0 0 rgba(229,57,53,0.6); }
-    50% { box-shadow: 0 0 0 14px rgba(229,57,53,0); }
+    50% { box-shadow: 0 0 0 12px rgba(229,57,53,0); }
   }
   .legend {
     display: flex; gap: 6px; flex-wrap: wrap;
-    padding: 8px 18px;
+    padding: 6px 16px;
     background: #fff4df;
     border-bottom: 2px solid #f0d9a8;
-    font-size: 14px;
+    font-size: 13px;
   }
   .legend span {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: white;
-    border: 1px solid #eadcb9;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px;
+    background: white; border: 1px solid #eadcb9;
     font-weight: 700;
   }
-  .legend .dot {
-    width: 14px; height: 14px; border-radius: 50%;
-    display: inline-block;
+  .legend .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .song-title {
+    font-size: 20px; font-weight: 800;
+    padding: 10px 16px 4px;
   }
   .status {
-    padding: 10px 18px;
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    flex-wrap: wrap;
-    font-size: 15px;
+    padding: 6px 16px;
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    font-size: 14px;
   }
   .status .now {
-    padding: 6px 12px; border-radius: 10px;
+    padding: 5px 10px; border-radius: 8px;
     background: #fff; border: 2px solid #e6d3a5;
-    font-weight: 800;
-    min-width: 120px;
-    text-align: center;
-  }
-  .song-title {
-    font-size: 20px;
-    font-weight: 800;
-    padding: 10px 18px 0;
-  }
-  .notes-area {
-    padding: 16px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
-  }
-  .notes {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    padding-bottom: 8px;
-  }
-  .note {
-    position: relative;
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 32px;
-    font-weight: 900;
-    color: white;
-    box-shadow: 0 3px 0 rgba(0,0,0,0.15), inset 0 -4px 0 rgba(0,0,0,0.15);
-    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
-    text-shadow: 0 2px 0 rgba(0,0,0,0.2);
-    flex-shrink: 0;
-  }
-  .note.rest {
-    background: transparent !important;
-    color: #b8a782;
-    box-shadow: none;
-    text-shadow: none;
-    font-size: 34px;
-    border: 3px dashed #d8c29b;
-  }
-  .note[data-n="C"] { background: var(--c); }
-  .note[data-n="D"] { background: var(--d); color: #4a2d00; text-shadow: none; }
-  .note[data-n="E"] { background: var(--e); color: #5a4a00; text-shadow: none; }
-  .note[data-n="F"] { background: var(--f); }
-  .note[data-n="G"] { background: var(--g); }
-  .note[data-n="A"] { background: var(--a); }
-  .note[data-n="B"] { background: var(--b); }
-  .note.past { opacity: 0.3; transform: scale(0.85); }
-  .note.current {
-    transform: scale(1.35);
-    box-shadow: 0 0 0 6px #ffd54f, 0 6px 0 rgba(0,0,0,0.2), inset 0 -5px 0 rgba(0,0,0,0.18);
-    z-index: 3;
-    margin: 0 10px;
-  }
-  .note.next {
-    transform: scale(1.1);
-    box-shadow: 0 0 0 3px #90caf9, 0 4px 0 rgba(0,0,0,0.15), inset 0 -4px 0 rgba(0,0,0,0.15);
-    z-index: 2;
-  }
-  .octave-up::after {
-    content: "•";
-    position: absolute;
-    top: -2px; right: 8px;
-    font-size: 22px;
-    color: rgba(0,0,0,0.5);
-  }
-  .octave-down::before {
-    content: "•";
-    position: absolute;
-    bottom: -2px; left: 8px;
-    font-size: 22px;
-    color: rgba(0,0,0,0.5);
+    font-weight: 800; min-width: 90px; text-align: center;
   }
   .pitch-meter {
-    height: 10px;
-    background: #f0e3c2;
-    border-radius: 6px;
-    overflow: hidden;
-    flex: 1;
-    min-width: 140px;
-    position: relative;
+    height: 8px; background: #f0e3c2;
+    border-radius: 6px; overflow: hidden;
+    flex: 1; min-width: 120px;
   }
   .pitch-meter .bar {
-    height: 100%;
+    height: 100%; width: 0%;
     background: linear-gradient(90deg, #43a047, #8bc34a);
-    width: 0%;
     transition: width 0.08s;
   }
+  .staff-area {
+    padding: 8px 12px 20px;
+    overflow-x: hidden;
+  }
+  .staff-row {
+    display: flex; align-items: flex-start; flex-wrap: nowrap;
+    margin-bottom: 6px;
+  }
+  .note-svg {
+    display: block;
+    flex-shrink: 0;
+    overflow: visible;
+    transition: transform 0.15s;
+  }
+  .note-svg.past .notehead { opacity: 0.28; }
+  .note-svg.past .note-letter { opacity: 0.28; }
+  .note-svg.current {
+    filter: drop-shadow(0 0 5px rgba(255,193,7,0.85));
+  }
+  .note-svg.current .notehead-glow { display: block; }
+  .note-svg.current .notehead { stroke-width: 2.5; }
+  .note-svg.next .notehead-glow-next { display: block; }
+  .notehead-glow, .notehead-glow-next { display: none; }
   .done-banner {
     display: none;
-    background: #fff3c4;
-    border: 3px dashed #f1c40f;
-    border-radius: 14px;
-    padding: 16px;
-    margin: 12px 18px;
-    text-align: center;
-    font-size: 22px;
-    font-weight: 800;
+    background: #fff3c4; border: 3px dashed #f1c40f;
+    border-radius: 14px; padding: 14px;
+    margin: 10px 16px; text-align: center;
+    font-size: 20px; font-weight: 800;
   }
   .done-banner.show { display: block; }
   .hint {
-    padding: 8px 18px 16px;
-    color: #6b5a3a;
-    font-size: 13px;
+    padding: 8px 16px 16px;
+    color: #6b5a3a; font-size: 13px;
   }
   @media (max-width: 600px) {
-    h1 { font-size: 18px; }
-    .note { width: 58px; height: 58px; font-size: 26px; }
+    h1 { font-size: 17px; }
+    select, button { font-size: 14px; padding: 7px 10px; }
   }
 </style>
 </head>
@@ -228,7 +137,7 @@
     <select id="songSelect" aria-label="Kies een liedje"></select>
     <button id="micBtn" class="primary">🎤 Start luisteren</button>
     <button id="restartBtn">↺ Opnieuw</button>
-    <button id="skipBtn">⏭ Volgende noot</button>
+    <button id="skipBtn">⏭ Volgende</button>
   </div>
 </header>
 
@@ -249,59 +158,57 @@
   <div class="pitch-meter"><div class="bar" id="pitchBar"></div></div>
 </div>
 
-<div class="notes-area" id="notesArea">
-  <div class="notes" id="notes"></div>
-</div>
+<div class="staff-area" id="staffArea"></div>
 
 <div class="done-banner" id="doneBanner">🎉 Bravo! Je hebt het liedje gespeeld! 🎉</div>
 
 <div class="hint">
-  Tip: open deze pagina via <b>https</b> (bv. via GitHub Pages of een lokale server) zodat Safari op iPad toegang tot de microfoon toestaat. Tik op “Start luisteren” en geef toestemming. Kleine puntjes boven of onder een noot betekenen een hogere of lagere octaaf.
+  Tip: open deze pagina via <b>https</b> (bv. GitHub Pages) zodat Safari op iPad de microfoon toelaat.
+  Kwart ♩ = 1 tel, half ♩ (hol) = 2 tellen, heel = 4 tellen, achtste ♫ = ½ tel.
 </div>
 
 <script>
 /* ==============================
-   LIEDJES DATA
-   Elke noot: { n: "C"|"D"|..., o: 4 (octaaf, standaard 4), rest: true indien rust }
+   LIEDJES DATA (met ritme via dur)
+   dur: 1=kwart, 2=half, 4=heel, 0.5=achtste
+   o: octaaf (default 4)
    ============================== */
 const SONGS = {
   broeder_jakob: {
     title: "Broeder Jakob",
+    meter: 4,
     notes: [
-      // Broe-der Ja-kob
       {n:"C"},{n:"D"},{n:"E"},{n:"C"},
-      // Broe-der Ja-kob
       {n:"C"},{n:"D"},{n:"E"},{n:"C"},
-      // Sla-pe gij nog
       {n:"E"},{n:"F"},{n:"G",dur:2},
-      // Sla-pe gij nog
       {n:"E"},{n:"F"},{n:"G",dur:2},
-      // Hoor de klok-ken lui-den
-      {n:"G"},{n:"A"},{n:"G"},{n:"F"},{n:"E"},{n:"C"},
-      // Hoor de klok-ken lui-den
-      {n:"G"},{n:"A"},{n:"G"},{n:"F"},{n:"E"},{n:"C"},
-      // Bim bam bom
+      {n:"G",dur:0.5},{n:"A",dur:0.5},{n:"G",dur:0.5},{n:"F",dur:0.5},{n:"E"},{n:"C"},
+      {n:"G",dur:0.5},{n:"A",dur:0.5},{n:"G",dur:0.5},{n:"F",dur:0.5},{n:"E"},{n:"C"},
       {n:"C"},{n:"G",o:3},{n:"C",dur:2},
-      // Bim bam bom
       {n:"C"},{n:"G",o:3},{n:"C",dur:2}
     ]
   },
   kortjakje: {
     title: "Altijd is Kortjakje ziek",
+    meter: 4,
     notes: [
-      // C C G G A A G
-      {n:"C"},{n:"C"},{n:"G"},{n:"G"},{n:"A"},{n:"A"},{n:"G",dur:2},
-      // F F E E D D C
-      {n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D"},{n:"D"},{n:"C",dur:2},
-      // G G F F E E D
-      {n:"G"},{n:"G"},{n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D",dur:2},
-      {n:"G"},{n:"G"},{n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D",dur:2},
-      {n:"C"},{n:"C"},{n:"G"},{n:"G"},{n:"A"},{n:"A"},{n:"G",dur:2},
-      {n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D"},{n:"D"},{n:"C",dur:2}
+      {n:"C"},{n:"C"},{n:"G"},{n:"G"},
+      {n:"A"},{n:"A"},{n:"G",dur:2},
+      {n:"F"},{n:"F"},{n:"E"},{n:"E"},
+      {n:"D"},{n:"D"},{n:"C",dur:2},
+      {n:"G"},{n:"G"},{n:"F"},{n:"F"},
+      {n:"E"},{n:"E"},{n:"D",dur:2},
+      {n:"G"},{n:"G"},{n:"F"},{n:"F"},
+      {n:"E"},{n:"E"},{n:"D",dur:2},
+      {n:"C"},{n:"C"},{n:"G"},{n:"G"},
+      {n:"A"},{n:"A"},{n:"G",dur:2},
+      {n:"F"},{n:"F"},{n:"E"},{n:"E"},
+      {n:"D"},{n:"D"},{n:"C",dur:2}
     ]
   },
   slaap_kindje_slaap: {
     title: "Slaap kindje slaap",
+    meter: 4,
     notes: [
       {n:"G"},{n:"E"},{n:"G"},{n:"E"},
       {n:"G"},{n:"E"},{n:"F"},{n:"D",dur:2},
@@ -313,157 +220,238 @@ const SONGS = {
   },
   poesje_mauw: {
     title: "Poesje Mauw",
+    meter: 4,
     notes: [
-      // Poe-sje mauw, kom eens gauw
-      {n:"G"},{n:"G"},{n:"E"},{n:"F"},{n:"F"},{n:"D"},
-      // Ik heb lek-ke-re brij
-      {n:"G"},{n:"G"},{n:"E"},{n:"F"},{n:"D"},{n:"C",dur:2},
-      // Poe-sje mauw kom eens gauw
-      {n:"G"},{n:"G"},{n:"E"},{n:"F"},{n:"F"},{n:"D"},
-      // Eet je lek-ker mee
-      {n:"G"},{n:"E"},{n:"F"},{n:"D"},{n:"C",dur:2}
+      {n:"G"},{n:"G"},{n:"E",dur:2},
+      {n:"F"},{n:"F"},{n:"D",dur:2},
+      {n:"G"},{n:"G"},{n:"E"},{n:"F"},
+      {n:"D"},{n:"D"},{n:"C",dur:2},
+      {n:"G"},{n:"G"},{n:"E",dur:2},
+      {n:"F"},{n:"F"},{n:"D",dur:2},
+      {n:"G"},{n:"E"},{n:"F"},{n:"D"},
+      {n:"C",dur:4}
     ]
   },
   in_de_maneschijn: {
     title: "In de maneschijn",
+    meter: 4,
     notes: [
-      // Au clair de la lu-ne
-      {n:"C"},{n:"C"},{n:"C"},{n:"D"},{n:"E",dur:2},{n:"D",dur:2},
-      // mon a-mi Pier-rot
-      {n:"C"},{n:"E"},{n:"D"},{n:"D"},{n:"C",dur:2},
-      // Prê-te moi ta plu-me
-      {n:"C"},{n:"C"},{n:"C"},{n:"D"},{n:"E",dur:2},{n:"D",dur:2},
-      // pour é-crire un mot
-      {n:"C"},{n:"E"},{n:"D"},{n:"D"},{n:"C",dur:2}
+      {n:"C"},{n:"C"},{n:"C"},{n:"D"},
+      {n:"E",dur:2},{n:"D",dur:2},
+      {n:"C"},{n:"E"},{n:"D"},{n:"D"},
+      {n:"C",dur:4},
+      {n:"C"},{n:"C"},{n:"C"},{n:"D"},
+      {n:"E",dur:2},{n:"D",dur:2},
+      {n:"C"},{n:"E"},{n:"D"},{n:"D"},
+      {n:"C",dur:4}
     ]
   },
   klein_kleutertje: {
     title: "Klein klein kleutertje",
+    meter: 4,
     notes: [
-      // Klein klein kleu-ter-tje
-      {n:"C"},{n:"C"},{n:"G"},{n:"G"},{n:"A"},
-      // wat doe jij in mijn hof
-      {n:"A"},{n:"G"},{n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D",dur:2},
-      // Je plukt er al de bloe-me-tjes
-      {n:"C"},{n:"C"},{n:"G"},{n:"G"},{n:"A"},{n:"A"},{n:"G"},
-      // je maakt het veel te grof
-      {n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D"},{n:"D"},{n:"C",dur:2}
+      {n:"C"},{n:"C"},{n:"G"},{n:"G"},
+      {n:"A"},{n:"A"},{n:"G",dur:2},
+      {n:"F"},{n:"F"},{n:"E"},{n:"E"},
+      {n:"D"},{n:"D"},{n:"C",dur:2},
+      {n:"G"},{n:"G"},{n:"F"},{n:"F"},
+      {n:"E"},{n:"E"},{n:"D",dur:2},
+      {n:"C"},{n:"C"},{n:"G"},{n:"G"},
+      {n:"A"},{n:"A"},{n:"G",dur:2},
+      {n:"F"},{n:"F"},{n:"E"},{n:"E"},
+      {n:"D"},{n:"D"},{n:"C",dur:2}
     ]
   },
   berend_botje: {
     title: "Berend Botje",
+    meter: 4,
     notes: [
-      // Be-rend Bot-je ging uit va-ren
-      {n:"C"},{n:"C"},{n:"G"},{n:"G"},{n:"A"},{n:"A"},{n:"G",dur:2},
-      // met zijn scheep-je naar Zuid-laren
-      {n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D"},{n:"D"},{n:"C",dur:2},
-      // De weg was recht, de weg was krom
-      {n:"G"},{n:"G"},{n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D",dur:2},
-      // nooit kwam Be-rend Bot-je weer-om
-      {n:"G"},{n:"G"},{n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D",dur:2},
-      // Een twee drie vier vijf zes ze-ven
-      {n:"C"},{n:"C"},{n:"G"},{n:"G"},{n:"A"},{n:"A"},{n:"G",dur:2},
-      // waar is Be-rend Bot-je ge-ble-ven?
-      {n:"F"},{n:"F"},{n:"E"},{n:"E"},{n:"D"},{n:"D"},{n:"C",dur:2}
+      {n:"C"},{n:"C"},{n:"G"},{n:"G"},
+      {n:"A"},{n:"A"},{n:"G",dur:2},
+      {n:"F"},{n:"F"},{n:"E"},{n:"E"},
+      {n:"D"},{n:"D"},{n:"C",dur:2},
+      {n:"G"},{n:"G"},{n:"F"},{n:"F"},
+      {n:"E"},{n:"E"},{n:"D",dur:2},
+      {n:"G"},{n:"G"},{n:"F"},{n:"F"},
+      {n:"E"},{n:"E"},{n:"D",dur:2},
+      {n:"C"},{n:"C"},{n:"G"},{n:"G"},
+      {n:"A"},{n:"A"},{n:"G",dur:2},
+      {n:"F"},{n:"F"},{n:"E"},{n:"E"},
+      {n:"D"},{n:"D"},{n:"C",dur:2}
     ]
   },
   zagen_zagen: {
     title: "Zagen, zagen, wiedewiedewagen",
+    meter: 4,
     notes: [
-      // Za-gen za-gen wie-de wie-de wa-gen
-      {n:"G"},{n:"E"},{n:"G"},{n:"E"},{n:"G"},{n:"G"},{n:"E"},{n:"E"},{n:"D",dur:2},
-      // Jan kwam thuis om een boter-ham te eten
-      {n:"G"},{n:"G"},{n:"E"},{n:"E"},{n:"F"},{n:"F"},{n:"D"},{n:"D"},{n:"C",dur:2},
-      // Maar de boter was te vet
-      {n:"C"},{n:"D"},{n:"E"},{n:"F"},{n:"G",dur:2},
-      // en Jan liep naar zijn bed
-      {n:"G"},{n:"F"},{n:"E"},{n:"D"},{n:"C",dur:2}
+      {n:"G"},{n:"E"},{n:"G"},{n:"E"},
+      {n:"G",dur:0.5},{n:"G",dur:0.5},{n:"E",dur:0.5},{n:"E",dur:0.5},{n:"D",dur:2},
+      {n:"G"},{n:"G"},{n:"E"},{n:"E"},
+      {n:"F"},{n:"F"},{n:"D"},{n:"D"},
+      {n:"C",dur:2},{n:"E",dur:2},
+      {n:"G"},{n:"F"},{n:"E"},{n:"D"},
+      {n:"C",dur:4}
     ]
   },
   hop_paardje: {
     title: "Hop, hop, hop, paardje in galop",
+    meter: 4,
     notes: [
-      // Hop hop hop
       {n:"C"},{n:"E"},{n:"G",dur:2},
-      // paard-je in ga-lop
-      {n:"G"},{n:"A"},{n:"G"},{n:"F"},{n:"E",dur:2},
-      // O-ver ber-gen o-ver da-len
-      {n:"E"},{n:"F"},{n:"E"},{n:"D"},{n:"E"},{n:"F"},{n:"E"},{n:"D"},
-      // maar wij ko-men weer te-rug
-      {n:"C"},{n:"E"},{n:"G"},{n:"E"},{n:"C",dur:2}
+      {n:"G"},{n:"A"},{n:"G"},{n:"F"},
+      {n:"E",dur:2},{n:"E",dur:2},
+      {n:"E"},{n:"F"},{n:"E"},{n:"D"},
+      {n:"E"},{n:"F"},{n:"E"},{n:"D"},
+      {n:"C"},{n:"E"},{n:"G"},{n:"E"},
+      {n:"C",dur:4}
     ]
   },
   schipper: {
     title: "Schipper mag ik overvaren",
+    meter: 4,
     notes: [
-      // Schip-per mag ik o-ver-va-ren
-      {n:"C"},{n:"C"},{n:"E"},{n:"E"},{n:"G"},{n:"G"},{n:"E"},{n:"C"},
-      // ja of nee
+      {n:"C"},{n:"C"},{n:"E"},{n:"E"},
+      {n:"G"},{n:"G"},{n:"E"},{n:"C"},
       {n:"D"},{n:"D"},{n:"C",dur:2},
-      // Moet ik dan een cen-tje be-ta-len
-      {n:"C"},{n:"C"},{n:"E"},{n:"E"},{n:"G"},{n:"G"},{n:"E"},{n:"C"},
-      // ja of nee
+      {n:"C"},{n:"C"},{n:"E"},{n:"E"},
+      {n:"G"},{n:"G"},{n:"E"},{n:"C"},
       {n:"D"},{n:"D"},{n:"C",dur:2}
+    ]
+  },
+  europapa: {
+    title: "Europapa (Joost Klein)",
+    meter: 4,
+    notes: [
+      // "Eu-ro-pa-pa, Eu-ro-pa-pa"
+      {n:"G"},{n:"A"},{n:"G"},{n:"E"},
+      {n:"G"},{n:"A"},{n:"G"},{n:"E"},
+      // "wel-kom op het feest"
+      {n:"F"},{n:"E"},{n:"D"},{n:"C",dur:2},
+      // synth hook opbouw
+      {n:"C",dur:0.5},{n:"D",dur:0.5},{n:"E",dur:0.5},{n:"F",dur:0.5},{n:"G"},{n:"A"},
+      {n:"G"},{n:"F"},{n:"E",dur:2},
+      // herhaling hook
+      {n:"G"},{n:"A"},{n:"G"},{n:"E"},
+      {n:"G"},{n:"A"},{n:"G"},{n:"E"},
+      // afdalende slot
+      {n:"F"},{n:"E"},{n:"D"},{n:"D"},
+      {n:"C",dur:4}
     ]
   }
 };
 
 /* ==============================
-   NOTE / PITCH LOGIC
+   STAFF CONFIG
+   staff lines (top→bottom): F5 y=20, D5 y=30, B4 y=40, G4 y=50, E4 y=60
+   spaces: E5 y=25, C5 y=35, A4 y=45, F4 y=55
+   Below: D4 y=65, C4 y=70 (ledger), B3 y=75, A3 y=80 (ledger), G3 y=85
    ============================== */
-const NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
-// A4 = 440Hz -> midi 69
+const STAFF_TOP = 20;
+const LINE_GAP = 10;
+const TOTAL_HEIGHT = 130;
 
-function freqToMidi(f) {
-  return 69 + 12 * Math.log2(f / 440);
-}
-function midiToNoteInfo(midi) {
-  const rounded = Math.round(midi);
-  const noteIdx = ((rounded % 12) + 12) % 12;
-  const octave = Math.floor(rounded / 12) - 1;
-  const name = NOTE_NAMES[noteIdx];
-  // cents off
-  const cents = Math.round((midi - rounded) * 100);
-  return { name, octave, cents, midi: rounded };
+function noteY(noteName, octave) {
+  const scale = ["C","D","E","F","G","A","B"];
+  const pos = (n, o) => o*7 + scale.indexOf(n);
+  const ref = pos("F", 5);                 // F5 sits at y = STAFF_TOP
+  const np = pos(noteName, octave);
+  return STAFF_TOP + (ref - np) * (LINE_GAP/2);
 }
 
-/* Autocorrelation pitch detection (based on Chris Wilson's pitchdetect) */
-function autoCorrelate(buf, sampleRate) {
-  const SIZE = buf.length;
-  let rms = 0;
-  for (let i = 0; i < SIZE; i++) { const v = buf[i]; rms += v*v; }
-  rms = Math.sqrt(rms / SIZE);
-  if (rms < 0.01) return -1; // too quiet
+const COLORS = {
+  C:"#e53935", D:"#fb8c00", E:"#fdd835",
+  F:"#43a047", G:"#1e88e5", A:"#8e24aa", B:"#ec407a"
+};
 
-  let r1 = 0, r2 = SIZE - 1;
-  const thres = 0.2;
-  for (let i = 0; i < SIZE/2; i++) if (Math.abs(buf[i]) < thres) { r1 = i; break; }
-  for (let i = 1; i < SIZE/2; i++) if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; }
-  const trimmed = buf.slice(r1, r2);
-  const N = trimmed.length;
+function noteWidth(dur) {
+  if (dur === 0.5) return 38;
+  if (dur === 1) return 52;
+  if (dur === 1.5) return 72;
+  if (dur === 2) return 90;
+  if (dur === 3) return 110;
+  if (dur === 4) return 130;
+  return 52;
+}
 
-  const c = new Array(N).fill(0);
-  for (let i = 0; i < N; i++) {
-    for (let j = 0; j < N - i; j++) {
-      c[i] = c[i] + trimmed[j] * trimmed[j+i];
+function renderNoteSVG(note, index, state, isFirstInRow) {
+  const dur = note.dur || 1;
+  const o = note.o || 4;
+  const w = noteWidth(dur);
+  const h = TOTAL_HEIGHT;
+  const color = COLORS[note.n] || "#333";
+  const cy = noteY(note.n, o);
+  const cx = w / 2;
+
+  const isFilled = dur < 2;
+  const isHollow = dur >= 2 && dur < 4;
+  const isWhole = dur >= 4;
+  const hasFlag = dur === 0.5;
+
+  const rx = 9.5, ry = 7;
+
+  let svg = `<svg class="note-svg ${state}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" data-idx="${index}" data-n="${note.n}">`;
+
+  // 5 staff lines
+  for (let i = 0; i < 5; i++) {
+    const y = STAFF_TOP + i * LINE_GAP;
+    svg += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#2c2c2c" stroke-width="1.3"/>`;
+  }
+
+  // (Treble clef is rendered as its own SVG at the start of each row)
+
+  // Ledger lines below / above
+  const bottomStaff = STAFF_TOP + 4*LINE_GAP; // 60
+  for (let ly = bottomStaff + LINE_GAP; ly <= cy + 2; ly += LINE_GAP) {
+    svg += `<line x1="${cx-14}" y1="${ly}" x2="${cx+14}" y2="${ly}" stroke="#2c2c2c" stroke-width="1.3"/>`;
+  }
+  for (let ly = STAFF_TOP - LINE_GAP; ly >= cy - 2; ly -= LINE_GAP) {
+    svg += `<line x1="${cx-14}" y1="${ly}" x2="${cx+14}" y2="${ly}" stroke="#2c2c2c" stroke-width="1.3"/>`;
+  }
+
+  // Highlight glows (hidden unless state matches)
+  svg += `<ellipse class="notehead-glow" cx="${cx}" cy="${cy}" rx="${rx+7}" ry="${ry+7}" fill="#ffeb3b" opacity="0.85"/>`;
+  svg += `<ellipse class="notehead-glow-next" cx="${cx}" cy="${cy}" rx="${rx+5}" ry="${ry+5}" fill="#90caf9" opacity="0.65"/>`;
+
+  // Notehead
+  const strokeW = isFilled ? 1.5 : (isWhole ? 3.5 : 3);
+  const fill = isFilled ? color : "white";
+  svg += `<ellipse class="notehead" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${color}" stroke-width="${strokeW}" transform="rotate(-18 ${cx} ${cy})"/>`;
+
+  // Stem (except whole)
+  if (!isWhole) {
+    const stemX = cx + rx - 1;
+    const stemTop = cy - 32;
+    svg += `<line x1="${stemX}" y1="${cy - 3}" x2="${stemX}" y2="${stemTop}" stroke="${color}" stroke-width="2"/>`;
+    if (hasFlag) {
+      svg += `<path d="M ${stemX} ${stemTop} Q ${stemX+10} ${stemTop+6} ${stemX+7} ${stemTop+16}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`;
     }
   }
 
-  let d = 0;
-  while (d < N - 1 && c[d] > c[d+1]) d++;
-  let maxval = -1, maxpos = -1;
-  for (let i = d; i < N; i++) {
-    if (c[i] > maxval) { maxval = c[i]; maxpos = i; }
+  // Letter label below staff
+  const labelY = Math.max(cy + 22, STAFF_TOP + 5*LINE_GAP + 20);
+  svg += `<text class="note-letter" x="${cx}" y="${labelY}" text-anchor="middle" font-size="15" font-weight="900" fill="${color}" font-family="-apple-system, sans-serif">${note.n}</text>`;
+
+  svg += `</svg>`;
+  return svg;
+}
+
+function renderBarline(h) {
+  return `<svg viewBox="0 0 10 ${h}" width="10" height="${h}" style="overflow:visible;flex-shrink:0;display:block;">
+    <line x1="5" y1="${STAFF_TOP}" x2="5" y2="${STAFF_TOP + 4*LINE_GAP}" stroke="#2c2c2c" stroke-width="1.5"/>
+  </svg>`;
+}
+
+function renderClef() {
+  const w = 40;
+  const h = TOTAL_HEIGHT;
+  let svg = `<svg class="clef-svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="flex-shrink:0;display:block;">`;
+  for (let i = 0; i < 5; i++) {
+    const y = STAFF_TOP + i * LINE_GAP;
+    svg += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#2c2c2c" stroke-width="1.3"/>`;
   }
-  let T0 = maxpos;
-  if (T0 <= 0) return -1;
-
-  const x1 = c[T0 - 1] || 0, x2 = c[T0], x3 = c[T0 + 1] || 0;
-  const a = (x1 + x3 - 2*x2) / 2;
-  const b = (x3 - x1) / 2;
-  if (a) T0 = T0 - b / (2*a);
-
-  return sampleRate / T0;
+  svg += `<text x="4" y="${STAFF_TOP + 3.5*LINE_GAP + 10}" font-size="62" fill="#2c2c2c" font-family="serif" font-weight="bold">𝄞</text>`;
+  svg += `</svg>`;
+  return svg;
 }
 
 /* ==============================
@@ -477,15 +465,13 @@ let analyser = null;
 let micStream = null;
 let rafId = null;
 let buffer = null;
-let lastDetectedNote = null;
-let lastDetectedTs = 0;
 let stableNote = null;
 let stableSince = 0;
+let lastAdvancedAt = -1;
 
 const songSelect = document.getElementById('songSelect');
 const songTitleEl = document.getElementById('songTitle');
-const notesEl = document.getElementById('notes');
-const notesArea = document.getElementById('notesArea');
+const staffArea = document.getElementById('staffArea');
 const micBtn = document.getElementById('micBtn');
 const restartBtn = document.getElementById('restartBtn');
 const skipBtn = document.getElementById('skipBtn');
@@ -493,7 +479,6 @@ const heardNoteEl = document.getElementById('heardNote');
 const pitchBar = document.getElementById('pitchBar');
 const doneBanner = document.getElementById('doneBanner');
 
-/* Populate song select */
 Object.entries(SONGS).forEach(([key, song]) => {
   const opt = document.createElement('option');
   opt.value = key;
@@ -501,72 +486,95 @@ Object.entries(SONGS).forEach(([key, song]) => {
   songSelect.appendChild(opt);
 });
 
-songSelect.addEventListener('change', (e) => {
-  loadSong(e.target.value);
-});
-
-restartBtn.addEventListener('click', () => {
-  currentIndex = 0;
-  renderNotes();
-});
-
-skipBtn.addEventListener('click', () => {
-  advanceNote();
-});
-
+songSelect.addEventListener('change', (e) => loadSong(e.target.value));
+restartBtn.addEventListener('click', () => { currentIndex = 0; renderSong(); });
+skipBtn.addEventListener('click', () => advanceNote());
 micBtn.addEventListener('click', async () => {
   if (!listening) {
-    try { await startListening(); } catch(err) {
-      alert("Microfoon kon niet starten. Open de app via https en geef toestemming.\n\n" + err.message);
-    }
+    try { await startListening(); }
+    catch (err) { alert("Microfoon kon niet starten. Open de app via https en geef toestemming.\n\n" + err.message); }
   } else {
     stopListening();
   }
 });
 
-/* ==============================
-   RENDERING
-   ============================== */
 function loadSong(key) {
   currentSongKey = key;
   currentIndex = 0;
-  const song = SONGS[key];
-  songTitleEl.textContent = song.title;
-  renderNotes();
+  songTitleEl.textContent = SONGS[key].title;
+  renderSong();
 }
 
-function renderNotes() {
+function renderSong() {
   const song = SONGS[currentSongKey];
-  notesEl.innerHTML = "";
+  staffArea.innerHTML = "";
+
+  const maxRowWidth = Math.max(320, staffArea.clientWidth - 20);
+  const meter = song.meter || 4;
+
+  // Step 1: group notes into measures
+  const measures = [];
+  let cur = { notes: [], indices: [], beats: 0, width: 0 };
   song.notes.forEach((note, i) => {
-    const el = document.createElement('div');
-    el.className = 'note';
-    if (note.rest) {
-      el.classList.add('rest');
-      el.textContent = '𝄽';
-    } else {
-      el.dataset.n = note.n;
-      el.textContent = note.n;
-      const o = note.o || 4;
-      if (o > 4) el.classList.add('octave-up');
-      if (o < 4) el.classList.add('octave-down');
+    const dur = note.dur || 1;
+    cur.notes.push(note);
+    cur.indices.push(i);
+    cur.beats += dur;
+    cur.width += noteWidth(dur);
+    if (cur.beats >= meter - 0.001) {
+      measures.push(cur);
+      cur = { notes: [], indices: [], beats: 0, width: 0 };
     }
-    if (i < currentIndex) el.classList.add('past');
-    if (i === currentIndex) el.classList.add('current');
-    if (i === currentIndex + 1) el.classList.add('next');
-    notesEl.appendChild(el);
   });
+  if (cur.notes.length > 0) measures.push(cur);
+
+  // Step 2: pack measures into rows (whole measures never split)
+  const CLEF_W = 40;
+  let rowHtml = renderClef();
+  let rowWidth = CLEF_W;
+  let isFirstInRow = true;
+
+  const flushRow = () => {
+    if (!isFirstInRow) {
+      const div = document.createElement('div');
+      div.className = 'staff-row';
+      div.innerHTML = rowHtml;
+      staffArea.appendChild(div);
+    }
+    rowHtml = renderClef();
+    rowWidth = CLEF_W;
+    isFirstInRow = true;
+  };
+
+  measures.forEach((m, mi) => {
+    const measureTotal = m.width + 10; // plus barline
+    if (rowWidth + measureTotal > maxRowWidth && !isFirstInRow) {
+      flushRow();
+    }
+    m.notes.forEach((note, ni) => {
+      const gi = m.indices[ni];
+      const state = gi < currentIndex ? 'past' : (gi === currentIndex ? 'current' : (gi === currentIndex + 1 ? 'next' : ''));
+      rowHtml += renderNoteSVG(note, gi, state, false);
+      rowWidth += noteWidth(note.dur || 1);
+      isFirstInRow = false;
+    });
+    if (mi < measures.length - 1) {
+      rowHtml += renderBarline(TOTAL_HEIGHT);
+      rowWidth += 10;
+    }
+  });
+  flushRow();
+
   doneBanner.classList.toggle('show', currentIndex >= song.notes.length);
   scrollToCurrent();
 }
 
 function scrollToCurrent() {
-  const cur = notesEl.querySelector('.note.current');
+  const cur = staffArea.querySelector('.note-svg.current');
   if (cur) {
     const r = cur.getBoundingClientRect();
-    const aR = notesArea.getBoundingClientRect();
-    if (r.left < aR.left + 40 || r.right > aR.right - 40) {
-      cur.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    if (r.top < 120 || r.bottom > window.innerHeight - 60) {
+      cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 }
@@ -575,33 +583,59 @@ function advanceNote() {
   const song = SONGS[currentSongKey];
   if (currentIndex < song.notes.length) {
     currentIndex++;
-    renderNotes();
+    renderSong();
   }
 }
 
 /* ==============================
-   MIC + DETECTION
+   PITCH DETECTION (autocorrelation)
    ============================== */
-async function startListening() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+function freqToMidi(f) { return 69 + 12 * Math.log2(f / 440); }
+function midiToNoteInfo(midi) {
+  const rounded = Math.round(midi);
+  const idx = ((rounded % 12) + 12) % 12;
+  const octave = Math.floor(rounded / 12) - 1;
+  return { name: NOTE_NAMES[idx], octave, cents: Math.round((midi - rounded)*100), midi: rounded };
+}
+
+function autoCorrelate(buf, sampleRate) {
+  const SIZE = buf.length;
+  let rms = 0;
+  for (let i = 0; i < SIZE; i++) rms += buf[i]*buf[i];
+  rms = Math.sqrt(rms / SIZE);
+  if (rms < 0.01) return -1;
+  let r1 = 0, r2 = SIZE - 1;
+  const thres = 0.2;
+  for (let i = 0; i < SIZE/2; i++) if (Math.abs(buf[i]) < thres) { r1 = i; break; }
+  for (let i = 1; i < SIZE/2; i++) if (Math.abs(buf[SIZE-i]) < thres) { r2 = SIZE - i; break; }
+  const trimmed = buf.slice(r1, r2);
+  const N = trimmed.length;
+  const c = new Array(N).fill(0);
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < N - i; j++) c[i] += trimmed[j] * trimmed[j+i];
   }
+  let d = 0; while (d < N-1 && c[d] > c[d+1]) d++;
+  let maxv = -1, maxp = -1;
+  for (let i = d; i < N; i++) if (c[i] > maxv) { maxv = c[i]; maxp = i; }
+  if (maxp <= 0) return -1;
+  const x1 = c[maxp-1]||0, x2 = c[maxp], x3 = c[maxp+1]||0;
+  const a = (x1+x3-2*x2)/2, b = (x3-x1)/2;
+  let T0 = maxp; if (a) T0 = T0 - b/(2*a);
+  return sampleRate / T0;
+}
+
+async function startListening() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === 'suspended') await audioCtx.resume();
-
   micStream = await navigator.mediaDevices.getUserMedia({
-    audio: {
-      echoCancellation: false,
-      noiseSuppression: false,
-      autoGainControl: false
-    }
+    audio: { echoCancellation:false, noiseSuppression:false, autoGainControl:false }
   });
-
   const src = audioCtx.createMediaStreamSource(micStream);
   analyser = audioCtx.createAnalyser();
   analyser.fftSize = 2048;
   buffer = new Float32Array(analyser.fftSize);
   src.connect(analyser);
-
   listening = true;
   micBtn.classList.add('listening');
   micBtn.textContent = "⏹ Stop luisteren";
@@ -613,10 +647,7 @@ function stopListening() {
   micBtn.classList.remove('listening');
   micBtn.textContent = "🎤 Start luisteren";
   if (rafId) cancelAnimationFrame(rafId);
-  if (micStream) {
-    micStream.getTracks().forEach(t => t.stop());
-    micStream = null;
-  }
+  if (micStream) { micStream.getTracks().forEach(t=>t.stop()); micStream = null; }
   heardNoteEl.textContent = "—";
   pitchBar.style.width = "0%";
 }
@@ -629,38 +660,24 @@ function loop() {
   if (freq > 60 && freq < 2000) {
     const midi = freqToMidi(freq);
     const info = midiToNoteInfo(midi);
-    // filter out sharps/flats — only accept within 40 cents of natural notes
-    const naturalIdx = {"C":0,"D":2,"E":4,"F":5,"G":7,"A":9,"B":11};
-    const noteLetter = info.name.replace("#","");
-    const isNatural = ["C","D","E","F","G","A","B"].includes(info.name);
-
     heardNoteEl.textContent = `${info.name}${info.octave}`;
-    pitchBar.style.width = Math.min(100, Math.max(10, ((freq - 60) / 1940) * 100)) + "%";
+    pitchBar.style.width = Math.min(100, Math.max(10, ((freq-60)/1940)*100)) + "%";
 
+    const isNatural = ["C","D","E","F","G","A","B"].includes(info.name);
     if (isNatural && Math.abs(info.cents) < 40) {
       const song = SONGS[currentSongKey];
       const expected = song.notes[currentIndex];
-      if (expected && !expected.rest && info.name === expected.n) {
-        // stable detection for ~150ms before advancing
+      if (expected && info.name === expected.n) {
         const now = performance.now();
         if (stableNote !== info.name) {
-          stableNote = info.name;
-          stableSince = now;
-        } else if (now - stableSince > 120 && lastDetectedNote !== info.name + "@" + currentIndex) {
-          lastDetectedNote = info.name + "@" + currentIndex;
+          stableNote = info.name; stableSince = now;
+        } else if (now - stableSince > 120 && lastAdvancedAt !== currentIndex) {
+          lastAdvancedAt = currentIndex;
           advanceNote();
           stableNote = null;
         }
       } else {
-        // reset stability if different note or skip rest
-        if (stableNote !== info.name) {
-          stableNote = info.name;
-          stableSince = performance.now();
-        }
-        // auto-skip rests
-        if (expected && expected.rest) {
-          advanceNote();
-        }
+        if (stableNote !== info.name) { stableNote = info.name; stableSince = performance.now(); }
       }
     }
   } else {
@@ -668,11 +685,15 @@ function loop() {
     pitchBar.style.width = "0%";
     stableNote = null;
   }
-
   rafId = requestAnimationFrame(loop);
 }
 
-/* init */
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(renderSong, 200);
+});
+
 loadSong(currentSongKey);
 </script>
 </body>
